@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Книги за {{ pub_date|date:"d.m.Y" }}{% endblock %}
+{% block content %}
+    <div class="container">
+        <div class="header">
+            <h1><a href="/books">Каталог</a></h1>
+        </div>
+         <div class="row">
+            <div class="book col-md-4">
+                <h2>Книги за {{ pub_date|date:"d.m.Y" }}</h2>
+                {% for book in books %}
+                <p><strong>{{ book.name }}</strong></p>
+                <p>Автор: {{ book.author }}</p>
+                <p>Дата публикации: {{ book.pub_date|date:"d.m.Y" }}</p>
+                <hr>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                {% if prev_date %}
+                    <a href="{% url 'books_by_date' pub_date=prev_date %}">&larr; {{ prev_date|date:"d.m.Y" }}</a>
+                {% endif %}
+            </div>
+            <div class="col-md-6 text-end">
+                {% if next_date %}
+                    <a href="{% url 'books_by_date' pub_date=next_date %}">{{ next_date|date:"d.m.Y" }} &rarr;</a>
+                {% endif %}
+            </div>
+        </div>
+
+
+    </div>
+{% endblock %}
